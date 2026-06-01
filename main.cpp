@@ -11,6 +11,7 @@
 
 // Resize the viewport
 void framebuffer_size_callback(GLFWwindow* window, int width, int height);
+// Read keys
 void processInput(GLFWwindow* window);
 
 int main()
@@ -155,6 +156,7 @@ int main()
 
 	stbi_image_free(data);
 
+	// Texture for mixing
 	stbi_set_flip_vertically_on_load(true);
 	data = stbi_load(
 		"awesomeface.png",
@@ -199,6 +201,7 @@ int main()
 	// Render loop
 	while (!glfwWindowShouldClose(window))
 	{
+		// Temporary input for texture mixing
 		processInput(window);
 		if (glfwGetKey(window, GLFW_KEY_UP) == GLFW_PRESS) {
 			mixValue += 0.001;
